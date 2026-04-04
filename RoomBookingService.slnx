@@ -1,3 +1,5 @@
 <Solution>
   <Project Path="src/RoomBookingService.Api/RoomBookingService.Api.csproj" />
+  <Project Path="tests/RoomBookingService.UnitTests/RoomBookingService.UnitTests.csproj" />
+  <Project Path="tests/RoomBookingService.IntegrationTests/RoomBookingService.IntegrationTests.csproj" />
 </Solution>
