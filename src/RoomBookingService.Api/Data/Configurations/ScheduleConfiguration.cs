@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.ChangeTracking;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using RoomBookingService.Api.Models;
@@ -17,14 +18,26 @@ public class ScheduleConfiguration : IEntityTypeConfiguration<Schedule>
                     .Select(int.Parse)
                     .ToList());
 
+        var daysOfWeekComparer = new ValueComparer<List<int>>(
+            (c1, c2) =>
+                ReferenceEquals(c1, c2) ||
+                (c1 != null && c2 != null && c1.SequenceEqual(c2)),
+            c =>
+                c == null
+                    ? 0
+                    : c.Aggregate(0, (a, v) => HashCode.Combine(a, v.GetHashCode())),
+            c => c == null ? new List<int>() : c.ToList());
+
         entity.ToTable("schedules");
 
         entity.HasKey(x => x.Id);
 
-        entity.Property(x => x.DaysOfWeek)
+        var daysOfWeekProperty = entity.Property(x => x.DaysOfWeek)
             .HasConversion(daysOfWeekConverter)
             .HasColumnType("text")
             .IsRequired();
+
+        daysOfWeekProperty.Metadata.SetValueComparer(daysOfWeekComparer);
 
         entity.Property(x => x.StartTime)
             .IsRequired();
