@@ -10,11 +10,11 @@ namespace RoomBookingService.Api.Controllers;
 [ApiController]
 [Route("rooms/{roomId:guid}/slots")]
 [Authorize]
-public sealed class SlotsController : ControllerBase
+public sealed class SlotController : ControllerBase
 {
     private readonly ISlotService _slotService;
 
-    public SlotsController(ISlotService slotService)
+    public SlotController(ISlotService slotService)
     {
         _slotService = slotService;
     }
