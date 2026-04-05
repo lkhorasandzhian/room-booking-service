@@ -2,9 +2,12 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
+using RoomBookingService.Api.Domain.Constants;
+using RoomBookingService.Api.Domain.Entities;
 using RoomBookingService.Api.Infrastructure.Auth;
 using RoomBookingService.Api.Infrastructure.Persistence;
 using RoomBookingService.Api.Services.Auth;
+using RoomBookingService.Api.Services.Bookings;
 using RoomBookingService.Api.Services.Rooms;
 using RoomBookingService.Api.Services.Schedules;
 using RoomBookingService.Api.Services.Slots;
@@ -50,6 +53,7 @@ builder.Services.AddSwaggerGen(options =>
 builder.Services.AddScoped<IRoomService, RoomService>();
 builder.Services.AddScoped<IScheduleService, ScheduleService>();
 builder.Services.AddScoped<ISlotService, SlotService>();
+builder.Services.AddScoped<IBookingService, BookingService>();
 
 builder.Services.Configure<JwtOptions>(
     builder.Configuration.GetSection(JwtOptions.SectionName));
@@ -132,6 +136,30 @@ using (var scope = app.Services.CreateScope())
             Thread.Sleep(delay);
         }
     }
+
+    if (!await dbContext.Users.AnyAsync(u => u.Id == SystemUsers.AdminId))
+    {
+        dbContext.Users.Add(new User
+        {
+            Id = SystemUsers.AdminId,
+            Email = "admin@dummy.local",
+            Role = Roles.Admin,
+            CreatedAt = DateTime.UtcNow
+        });
+    }
+
+    if (!await dbContext.Users.AnyAsync(u => u.Id == SystemUsers.UserId))
+    {
+        dbContext.Users.Add(new User
+        {
+            Id = SystemUsers.UserId,
+            Email = "user@dummy.local",
+            Role = Roles.User,
+            CreatedAt = DateTime.UtcNow
+        });
+    }
+
+    await dbContext.SaveChangesAsync();
 }
 
 app.Run();

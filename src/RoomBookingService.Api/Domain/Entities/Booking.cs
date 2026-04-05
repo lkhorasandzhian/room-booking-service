@@ -1,4 +1,6 @@
-﻿namespace RoomBookingService.Api.Domain.Entities;
+﻿using RoomBookingService.Api.Domain.Constants;
+
+namespace RoomBookingService.Api.Domain.Entities;
 
 public class Booking
 {
@@ -10,7 +12,7 @@ public class Booking
     public Guid UserId { get; set; }
     public User User { get; set; } = null!;
 
-    public string Status { get; set; } = "active";
+    public string Status { get; set; } = BookingStatuses.Active;
     public string? ConferenceLink { get; set; }
 
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
