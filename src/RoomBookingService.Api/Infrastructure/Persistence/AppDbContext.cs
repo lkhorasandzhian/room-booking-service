@@ -1,7 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using RoomBookingService.Api.Models;
+using RoomBookingService.Api.Domain.Entities;
 
-namespace RoomBookingService.Api.Data;
+namespace RoomBookingService.Api.Infrastructure.Persistence;
 
 public class AppDbContext : DbContext
 {

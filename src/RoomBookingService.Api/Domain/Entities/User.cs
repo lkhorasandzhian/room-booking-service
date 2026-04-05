@@ -1,4 +1,4 @@
-﻿namespace RoomBookingService.Api.Models;
+﻿namespace RoomBookingService.Api.Domain.Entities;
 
 public class User
 {

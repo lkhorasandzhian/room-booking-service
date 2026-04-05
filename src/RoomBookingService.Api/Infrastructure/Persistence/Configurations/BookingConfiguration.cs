@@ -1,8 +1,8 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using RoomBookingService.Api.Models;
+using RoomBookingService.Api.Domain.Entities;
 
-namespace RoomBookingService.Api.Data.Configurations;
+namespace RoomBookingService.Api.Infrastructure.Persistence.Configurations;
 
 public class BookingConfiguration : IEntityTypeConfiguration<Booking>
 {

@@ -2,9 +2,9 @@
 using Microsoft.EntityFrameworkCore.ChangeTracking;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
-using RoomBookingService.Api.Models;
+using RoomBookingService.Api.Domain.Entities;
 
-namespace RoomBookingService.Api.Data.Configurations;
+namespace RoomBookingService.Api.Infrastructure.Persistence.Configurations;
 
 public class ScheduleConfiguration : IEntityTypeConfiguration<Schedule>
 {
