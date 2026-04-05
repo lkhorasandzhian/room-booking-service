@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using RoomBookingService.Api.Contracts.Auth;
 using RoomBookingService.Api.Contracts.Common;
 using RoomBookingService.Api.Domain.Constants;
+using RoomBookingService.Api.Services.Auth;
 
 namespace RoomBookingService.Api.Controllers;
 
