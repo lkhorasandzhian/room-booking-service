@@ -6,6 +6,7 @@ using RoomBookingService.Api.Infrastructure.Auth;
 using RoomBookingService.Api.Infrastructure.Persistence;
 using RoomBookingService.Api.Services.Auth;
 using RoomBookingService.Api.Services.Rooms;
+using RoomBookingService.Api.Services.Schedules;
 using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -44,7 +45,9 @@ builder.Services.AddSwaggerGen(options =>
         });
 });
 
+// Services DI.
 builder.Services.AddScoped<IRoomService, RoomService>();
+builder.Services.AddScoped<IScheduleService, ScheduleService>();
 
 builder.Services.Configure<JwtOptions>(
     builder.Configuration.GetSection(JwtOptions.SectionName));
