@@ -1,4 +1,4 @@
-﻿namespace RoomBookingService.IntegrationTests.Fixtures;
+namespace RoomBookingService.IntegrationTests.Fixtures;
 
 public sealed class PostgresContainerFixture : IAsyncLifetime
 {
@@ -15,8 +15,5 @@ public sealed class PostgresContainerFixture : IAsyncLifetime
         await Container.StartAsync();
     }
 
-    public async ValueTask DisposeAsync()
-    {
-        await Container.DisposeAsync();
-    }
+    public async ValueTask DisposeAsync() => await Container.DisposeAsync();
 }
