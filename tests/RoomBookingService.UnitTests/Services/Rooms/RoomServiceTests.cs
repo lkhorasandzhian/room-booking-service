@@ -24,6 +24,8 @@ public sealed class RoomServiceTests
     {
         using var db = TestDbContextFactory.Create();
 
+        var ct = TestContext.Current.CancellationToken;
+
         db.Rooms.Add(new Api.Domain.Entities.Room
         {
             Id = Guid.NewGuid(),
@@ -42,7 +44,7 @@ public sealed class RoomServiceTests
             CreatedAt = DateTime.UtcNow
         });
 
-        await db.SaveChangesAsync();
+        await db.SaveChangesAsync(ct);
 
         var service = new RoomService(db);
 

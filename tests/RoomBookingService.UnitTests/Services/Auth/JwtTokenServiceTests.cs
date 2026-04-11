@@ -97,7 +97,6 @@ public sealed class JwtTokenServiceTests
         var after = DateTime.UtcNow;
         var jwt = new JwtSecurityTokenHandler().ReadJwtToken(token);
 
-        Assert.NotNull(jwt.ValidTo);
         Assert.True(jwt.ValidTo >= before.AddMinutes(30).AddSeconds(-5));
         Assert.True(jwt.ValidTo <= after.AddMinutes(30).AddSeconds(5));
     }

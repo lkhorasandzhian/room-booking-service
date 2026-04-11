@@ -53,6 +53,8 @@ public sealed class BookingServiceTests
     {
         using var db = TestDbContextFactory.Create();
 
+        var ct = TestContext.Current.CancellationToken;
+
         var slot = new Slot
         {
             Id = Guid.NewGuid(),
@@ -62,7 +64,7 @@ public sealed class BookingServiceTests
         };
 
         db.Slots.Add(slot);
-        await db.SaveChangesAsync();
+        await db.SaveChangesAsync(ct);
 
         var service = new BookingService(db);
         var request = new CreateBookingRequest { SlotId = slot.Id };
@@ -76,6 +78,8 @@ public sealed class BookingServiceTests
     public async Task CreateAsync_ShouldThrow_WhenSlotAlreadyBooked()
     {
         using var db = TestDbContextFactory.Create();
+
+        var ct = TestContext.Current.CancellationToken;
 
         var slot = new Slot
         {
@@ -95,7 +99,7 @@ public sealed class BookingServiceTests
             CreatedAt = DateTime.UtcNow
         });
 
-        await db.SaveChangesAsync();
+        await db.SaveChangesAsync(ct);
 
         var service = new BookingService(db);
         var request = new CreateBookingRequest { SlotId = slot.Id };
@@ -110,6 +114,8 @@ public sealed class BookingServiceTests
     {
         using var db = TestDbContextFactory.Create();
 
+        var ct = TestContext.Current.CancellationToken;
+
         var userId = Guid.NewGuid();
         var slot = new Slot
         {
@@ -120,7 +126,7 @@ public sealed class BookingServiceTests
         };
 
         db.Slots.Add(slot);
-        await db.SaveChangesAsync();
+        await db.SaveChangesAsync(ct);
 
         var service = new BookingService(db);
         var request = new CreateBookingRequest { SlotId = slot.Id };
@@ -139,6 +145,8 @@ public sealed class BookingServiceTests
     public async Task GetMyFutureBookingsAsync_ShouldReturnOnlyFutureActiveBookingsOfUser()
     {
         using var db = TestDbContextFactory.Create();
+
+        var ct = TestContext.Current.CancellationToken;
 
         var userId = Guid.NewGuid();
         var otherUserId = Guid.NewGuid();
@@ -203,7 +211,7 @@ public sealed class BookingServiceTests
                 CreatedAt = DateTime.UtcNow
             });
 
-        await db.SaveChangesAsync();
+        await db.SaveChangesAsync(ct);
 
         var service = new BookingService(db);
 
@@ -229,6 +237,8 @@ public sealed class BookingServiceTests
     {
         using var db = TestDbContextFactory.Create();
 
+        var ct = TestContext.Current.CancellationToken;
+
         var booking = new Api.Domain.Entities.Booking
         {
             Id = Guid.NewGuid(),
@@ -239,7 +249,7 @@ public sealed class BookingServiceTests
         };
 
         db.Bookings.Add(booking);
-        await db.SaveChangesAsync();
+        await db.SaveChangesAsync(ct);
 
         var service = new BookingService(db);
 
@@ -253,6 +263,8 @@ public sealed class BookingServiceTests
     {
         using var db = TestDbContextFactory.Create();
 
+        var ct = TestContext.Current.CancellationToken;
+
         var userId = Guid.NewGuid();
         var booking = new Api.Domain.Entities.Booking
         {
@@ -264,7 +276,7 @@ public sealed class BookingServiceTests
         };
 
         db.Bookings.Add(booking);
-        await db.SaveChangesAsync();
+        await db.SaveChangesAsync(ct);
 
         var service = new BookingService(db);
 
@@ -280,6 +292,8 @@ public sealed class BookingServiceTests
     {
         using var db = TestDbContextFactory.Create();
 
+        var ct = TestContext.Current.CancellationToken;
+
         for (var i = 0; i < 3; i++)
         {
             db.Bookings.Add(new Api.Domain.Entities.Booking
@@ -292,7 +306,7 @@ public sealed class BookingServiceTests
             });
         }
 
-        await db.SaveChangesAsync();
+        await db.SaveChangesAsync(ct);
 
         var service = new BookingService(db);
 

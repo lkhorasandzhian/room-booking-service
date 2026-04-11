@@ -26,9 +26,11 @@ public sealed class SlotServiceTests
     {
         using var db = TestDbContextFactory.Create();
 
+        var ct = TestContext.Current.CancellationToken;
+
         var roomId = Guid.NewGuid();
         db.Rooms.Add(new Room { Id = roomId, Name = "Room 1", CreatedAt = DateTime.UtcNow });
-        await db.SaveChangesAsync();
+        await db.SaveChangesAsync(ct);
 
         var service = new SlotService(db);
 
@@ -41,6 +43,8 @@ public sealed class SlotServiceTests
     public async Task GetAvailableSlotsAsync_ShouldReturnOnlyFreeSlotsForSpecifiedDate()
     {
         using var db = TestDbContextFactory.Create();
+
+        var ct = TestContext.Current.CancellationToken;
 
         var roomId = Guid.NewGuid();
         var targetDate = DateOnly.FromDateTime(DateTime.UtcNow.Date.AddDays(1));
@@ -91,7 +95,7 @@ public sealed class SlotServiceTests
             CreatedAt = DateTime.UtcNow
         });
 
-        await db.SaveChangesAsync();
+        await db.SaveChangesAsync(ct);
 
         var service = new SlotService(db);
 

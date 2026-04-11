@@ -33,6 +33,8 @@ public sealed class ScheduleServiceTests
     {
         using var db = TestDbContextFactory.Create();
 
+        var ct = TestContext.Current.CancellationToken;
+
         var roomId = Guid.NewGuid();
         db.Rooms.Add(new Room { Id = roomId, Name = "Room 1", CreatedAt = DateTime.UtcNow });
         db.Schedules.Add(new Schedule
@@ -44,7 +46,7 @@ public sealed class ScheduleServiceTests
             EndTime = TimeSpan.FromHours(10)
         });
 
-        await db.SaveChangesAsync();
+        await db.SaveChangesAsync(ct);
 
         var service = new ScheduleService(db);
 
@@ -65,9 +67,11 @@ public sealed class ScheduleServiceTests
     {
         using var db = TestDbContextFactory.Create();
 
+        var ct = TestContext.Current.CancellationToken;
+
         var roomId = Guid.NewGuid();
         db.Rooms.Add(new Room { Id = roomId, Name = "Room 1", CreatedAt = DateTime.UtcNow });
-        await db.SaveChangesAsync();
+        await db.SaveChangesAsync(ct);
 
         var service = new ScheduleService(db);
 
@@ -88,9 +92,11 @@ public sealed class ScheduleServiceTests
     {
         using var db = TestDbContextFactory.Create();
 
+        var ct = TestContext.Current.CancellationToken;
+
         var roomId = Guid.NewGuid();
         db.Rooms.Add(new Room { Id = roomId, Name = "Room 1", CreatedAt = DateTime.UtcNow });
-        await db.SaveChangesAsync();
+        await db.SaveChangesAsync(ct);
 
         var service = new ScheduleService(db);
 
@@ -111,9 +117,11 @@ public sealed class ScheduleServiceTests
     {
         using var db = TestDbContextFactory.Create();
 
+        var ct = TestContext.Current.CancellationToken;
+
         var roomId = Guid.NewGuid();
         db.Rooms.Add(new Room { Id = roomId, Name = "Room 1", CreatedAt = DateTime.UtcNow });
-        await db.SaveChangesAsync();
+        await db.SaveChangesAsync(ct);
 
         var service = new ScheduleService(db);
 
@@ -223,6 +231,8 @@ public sealed class ScheduleServiceTests
     {
         using var db = TestDbContextFactory.Create();
 
+        var ct = TestContext.Current.CancellationToken;
+
         var roomId = Guid.NewGuid();
         db.Rooms.Add(new Room
         {
@@ -231,7 +241,7 @@ public sealed class ScheduleServiceTests
             CreatedAt = DateTime.UtcNow
         });
 
-        await db.SaveChangesAsync();
+        await db.SaveChangesAsync(ct);
 
         var service = new ScheduleService(db);
 
