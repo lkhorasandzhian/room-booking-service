@@ -5,6 +5,7 @@ using System.IdentityModel.Tokens.Jwt;
 
 namespace RoomBookingService.UnitTests.Services.Auth;
 
+[Trait("Category", "Unit")]
 public sealed class JwtTokenServiceTests
 {
     private static JwtTokenService CreateService(JwtOptions? options = null)

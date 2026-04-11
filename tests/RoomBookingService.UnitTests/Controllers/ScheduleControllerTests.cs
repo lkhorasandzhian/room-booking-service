@@ -8,6 +8,7 @@ using RoomBookingService.Api.Services.Schedules;
 
 namespace RoomBookingService.UnitTests.Controllers;
 
+[Trait("Category", "Unit")]
 public sealed class ScheduleControllerTests
 {
     [Fact]

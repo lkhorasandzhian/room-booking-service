@@ -7,6 +7,7 @@ using RoomBookingService.UnitTests.Services.Common;
 
 namespace RoomBookingService.UnitTests.Services.Schedules;
 
+[Trait("Category", "Unit")]
 public sealed class ScheduleServiceTests
 {
     [Fact]

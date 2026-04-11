@@ -8,6 +8,7 @@ using RoomBookingService.IntegrationTests.Fixtures;
 
 namespace RoomBookingService.IntegrationTests.Tests.Booking;
 
+[Trait("Category", "Integration")]
 public sealed class CancelBookingTests : IAsyncLifetime
 {
     private readonly PostgresContainerFixture _postgresFixture;

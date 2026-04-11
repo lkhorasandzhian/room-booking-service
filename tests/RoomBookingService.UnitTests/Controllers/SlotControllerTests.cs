@@ -8,6 +8,7 @@ using RoomBookingService.Api.Services.Slots;
 
 namespace RoomBookingService.UnitTests.Controllers;
 
+[Trait("Category", "Unit")]
 public sealed class SlotControllerTests
 {
     [Fact]

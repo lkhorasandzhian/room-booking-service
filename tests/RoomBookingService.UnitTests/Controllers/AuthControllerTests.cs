@@ -8,6 +8,7 @@ using RoomBookingService.Api.Services.Auth;
 
 namespace RoomBookingService.UnitTests.Controllers;
 
+[Trait("Category", "Unit")]
 public sealed class AuthControllerTests
 {
     [Fact]

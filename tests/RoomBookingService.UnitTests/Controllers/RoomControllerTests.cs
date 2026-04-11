@@ -6,6 +6,7 @@ using RoomBookingService.Api.Services.Rooms;
 
 namespace RoomBookingService.UnitTests.Controllers;
 
+[Trait("Category", "Unit")]
 public sealed class RoomControllerTests
 {
     [Fact]

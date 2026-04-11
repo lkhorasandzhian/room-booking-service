@@ -8,6 +8,7 @@ using RoomBookingService.UnitTests.Services.Common;
 
 namespace RoomBookingService.UnitTests.Services.Booking;
 
+[Trait("Category", "Unit")]
 public sealed class BookingServiceTests
 {
     [Fact]

@@ -7,6 +7,7 @@ using RoomBookingService.UnitTests.Services.Common;
 
 namespace RoomBookingService.UnitTests.Services.Slots;
 
+[Trait("Category", "Unit")]
 public sealed class SlotServiceTests
 {
     [Fact]

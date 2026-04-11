@@ -9,6 +9,7 @@ using RoomBookingService.Api.Domain.Entities;
 
 namespace RoomBookingService.UnitTests.Smoke;
 
+[Trait("Category", "Unit")]
 public sealed class ContractsAndConstantsSmokeTests
 {
     [Fact]
