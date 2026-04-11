@@ -1,0 +1,1 @@
+TRUNCATE bookings, slots, schedules, rooms, users RESTART IDENTITY CASCADE;
