@@ -1,4 +1,4 @@
-﻿using System.Security.Claims;
+using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using RoomBookingService.Api.Contracts.Bookings;
@@ -100,16 +100,16 @@ public sealed class BookingController : ControllerBase
             return BadRequest(ErrorResponse.Create("INVALID_REQUEST", "invalid pagination parameters"));
         }
 
-        var result = await _bookingService.GetAllAsync(page, pageSize);
+        var (Bookings, Total) = await _bookingService.GetAllAsync(page, pageSize);
 
         return Ok(new BookingsListResponse
         {
-            Bookings = result.Bookings,
+            Bookings = Bookings,
             Pagination = new PaginationResponse
             {
                 Page = page,
                 PageSize = pageSize,
-                Total = result.Total
+                Total = Total
             }
         });
     }
