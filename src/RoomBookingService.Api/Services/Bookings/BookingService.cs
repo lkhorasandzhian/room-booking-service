@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
+
 using RoomBookingService.Api.Contracts.Bookings;
 using RoomBookingService.Api.Domain.Constants;
 using RoomBookingService.Api.Domain.Entities;
@@ -30,12 +31,8 @@ public sealed class BookingService : IBookingService
 
         var slot = await _db.Slots
             .AsNoTracking()
-            .FirstOrDefaultAsync(s => s.Id == request.SlotId);
-
-        if (slot is null)
-        {
-            throw new SlotNotFoundException(request.SlotId);
-        }
+            .FirstOrDefaultAsync(s => s.Id == request.SlotId)
+            ?? throw new SlotNotFoundException(request.SlotId);
 
         if (slot.Start < DateTime.UtcNow)
         {
@@ -96,12 +93,9 @@ public sealed class BookingService : IBookingService
 
     public async Task<BookingResponse> CancelAsync(Guid bookingId, Guid userId)
     {
-        var booking = await _db.Bookings.FirstOrDefaultAsync(b => b.Id == bookingId);
-
-        if (booking is null)
-        {
-            throw new BookingNotFoundException(bookingId);
-        }
+        var booking = await _db.Bookings
+            .FirstOrDefaultAsync(b => b.Id == bookingId)
+            ?? throw new BookingNotFoundException(bookingId);
 
         if (booking.UserId != userId)
         {
