@@ -13,10 +13,10 @@ public sealed class CustomWebApplicationFactory : WebApplicationFactory<Program>
 
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
-        Environment.SetEnvironmentVariable("Jwt__SecretKey", "room_booking_super_secret_key_2026_very_safe_test_123");
-        Environment.SetEnvironmentVariable("Jwt__Issuer", "RoomBookingService");
-        Environment.SetEnvironmentVariable("Jwt__Audience", "RoomBookingServiceUsers");
-        Environment.SetEnvironmentVariable("Jwt__ExpiresInMinutes", "60");
+        Environment.SetEnvironmentVariable("Jwt__SecretKey", TestJwt.SecretKey);
+        Environment.SetEnvironmentVariable("Jwt__Issuer", TestJwt.Issuer);
+        Environment.SetEnvironmentVariable("Jwt__Audience", TestJwt.Audience);
+        Environment.SetEnvironmentVariable("Jwt__ExpiresInMinutes", TestJwt.ExpiresInMinutes);
 
         builder.UseEnvironment("Testing");
 
@@ -24,11 +24,7 @@ public sealed class CustomWebApplicationFactory : WebApplicationFactory<Program>
         {
             var config = new Dictionary<string, string?>
             {
-                ["ConnectionStrings:DefaultConnection"] = _postgres.GetConnectionString(),
-                ["Jwt:SecretKey"] = TestJwt.SecretKey,
-                ["Jwt:Issuer"] = TestJwt.Issuer,
-                ["Jwt:Audience"] = TestJwt.Audience,
-                ["Jwt:ExpiresInMinutes"] = TestJwt.ExpiresInMinutes
+                ["ConnectionStrings:DefaultConnection"] = _postgres.GetConnectionString()
             };
 
             configBuilder.AddInMemoryCollection(config);

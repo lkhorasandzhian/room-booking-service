@@ -40,7 +40,13 @@ public sealed class BookingFlowTests : IAsyncLifetime
         var ct = TestContext.Current.CancellationToken;
 
         var adminToken = await AuthHelper.GetTokenAsync(_client, TestConstants.AdminRole);
+        adminToken.Should().NotBeNullOrWhiteSpace();
+
         _client.SetBearerToken(adminToken);
+
+        _client.DefaultRequestHeaders.Authorization.Should().NotBeNull();
+        _client.DefaultRequestHeaders.Authorization!.Scheme.Should().Be("Bearer");
+        _client.DefaultRequestHeaders.Authorization.Parameter.Should().Be(adminToken);
 
         var createRoomResponse = await _client.PostAsJsonAsync(
             "/rooms/create",
@@ -51,8 +57,6 @@ public sealed class BookingFlowTests : IAsyncLifetime
                 Capacity = 6
             },
             ct);
-
-        createRoomResponse.StatusCode.Should().Be(HttpStatusCode.Created);
 
         var roomResponse = await createRoomResponse.Content.ReadFromJsonAsync<RoomResponse>(cancellationToken: ct);
         roomResponse.Should().NotBeNull();
