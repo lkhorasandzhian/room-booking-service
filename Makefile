@@ -1,7 +1,6 @@
-# Настройка команд.
-.PHONY: up down restart logs ps seed migrate build
-
 # ----------------------------------------------------------------------------------------------------
+# Настройка команд.
+.PHONY: up build down remove restart
 
 # ---------------------------------
 # ----- РАБОТА С КОНТЕЙНЕРАМИ -----
@@ -10,6 +9,10 @@
 # Запуск.
 up:
 	docker-compose up --build -d
+
+# Сборка без запуска.
+build:
+	docker-compose build
 
 # Остановка.
 down:
@@ -23,6 +26,8 @@ remove:
 restart: down up
 
 # ----------------------------------------------------------------------------------------------------
+# Настройка команд.
+.PHONY: seed clean
 
 # ---------------------------
 # ----- ЗАГРУЗКА ДАННЫХ -----
@@ -37,6 +42,30 @@ clean:
 	docker exec -i room-booking-postgres psql -U postgres -d room_booking_db < sql/clean.sql
 
 # ----------------------------------------------------------------------------------------------------
+# Настройка команд.
+.PHONY: test unit-test integration-test
+
+# ------------------------------
+# -------- ТЕСТИРОВАНИЕ --------
+# ------------------------------
+
+# Все тесты.
+test:
+	dotnet test --verbosity normal
+
+# Только юнит-тесты.
+unit-test:
+	dotnet test tests/RoomBookingService.UnitTests/RoomBookingService.UnitTests.csproj \
+		--filter "Category=Unit"
+
+# Только интеграционные тесты.
+integration-test:
+	dotnet test tests/RoomBookingService.IntegrationTests/RoomBookingService.IntegrationTests.csproj \
+		--filter "Category=Integration"
+
+# ----------------------------------------------------------------------------------------------------
+# Настройка команд.
+.PHONY: logs ps
 
 # ----------------------------
 # -------- ИНФОРМАЦИЯ --------
@@ -49,7 +78,3 @@ logs:
 # Список контейнеров.
 ps:
 	docker-compose ps
-
-# Сборка без запуска.
-build:
-	docker-compose build
