@@ -1,4 +1,4 @@
-﻿using RoomBookingService.Api.Contracts.Auth;
+using RoomBookingService.Api.Contracts.Auth;
 using RoomBookingService.Api.Contracts.Bookings;
 using RoomBookingService.Api.Contracts.Common;
 using RoomBookingService.Api.Contracts.Rooms;
@@ -68,10 +68,10 @@ public sealed class ContractsAndConstantsSmokeTests
 
         var create = new CreateBookingResponse { Booking = booking };
         var cancel = new CancelBookingResponse { Booking = booking };
-        var my = new MyBookingsResponse { Bookings = new List<BookingResponse> { booking } };
+        var my = new MyBookingsResponse { Bookings = [booking] };
         var list = new BookingsListResponse
         {
-            Bookings = new List<BookingResponse> { booking },
+            Bookings = [booking],
             Pagination = new PaginationResponse
             {
                 Page = 1,
@@ -100,7 +100,7 @@ public sealed class ContractsAndConstantsSmokeTests
 
         var roomsList = new RoomsListResponse
         {
-            Rooms = new List<RoomResponse> { room }
+            Rooms = [room]
         };
 
         var createRoom = new CreateRoomResponse
@@ -112,7 +112,7 @@ public sealed class ContractsAndConstantsSmokeTests
         {
             Id = Guid.NewGuid(),
             RoomId = room.Id,
-            DaysOfWeek = new List<int> { 1, 2 },
+            DaysOfWeek = [1, 2],
             StartTime = "09:00",
             EndTime = "10:00"
         };
@@ -140,7 +140,7 @@ public sealed class ContractsAndConstantsSmokeTests
 
         var response = new SlotsListResponse
         {
-            Slots = new List<SlotResponse> { slot }
+            Slots = [slot]
         };
 
         Assert.Single(response.Slots);

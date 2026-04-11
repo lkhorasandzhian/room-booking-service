@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
 using Moq;
 using RoomBookingService.Api.Controllers;
 using RoomBookingService.Api.Contracts.Rooms;
@@ -15,8 +15,8 @@ public sealed class RoomControllerTests
         var roomService = new Mock<IRoomService>();
         roomService
             .Setup(x => x.GetRoomsAsync())
-            .ReturnsAsync(new List<RoomResponse>
-            {
+            .ReturnsAsync(
+            [
                 new()
                 {
                     Id = Guid.NewGuid(),
@@ -25,7 +25,7 @@ public sealed class RoomControllerTests
                     Capacity = 4,
                     CreatedAt = DateTime.UtcNow
                 }
-            });
+            ]);
 
         var controller = new RoomsController(roomService.Object);
 
@@ -44,7 +44,7 @@ public sealed class RoomControllerTests
         var roomService = new Mock<IRoomService>();
         roomService
             .Setup(x => x.GetRoomsAsync())
-            .ReturnsAsync(new List<RoomResponse>());
+            .ReturnsAsync([]);
 
         var controller = new RoomsController(roomService.Object);
 

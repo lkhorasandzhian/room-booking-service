@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
 using Moq;
 using RoomBookingService.Api.Controllers;
 using RoomBookingService.Api.Contracts.Common;
@@ -48,8 +48,8 @@ public sealed class SlotControllerTests
         var slotService = new Mock<ISlotService>();
         slotService
             .Setup(x => x.GetAvailableSlotsAsync(roomId, DateOnly.Parse(date)))
-            .ReturnsAsync(new List<SlotResponse>
-            {
+            .ReturnsAsync(
+            [
                 new()
                 {
                     Id = Guid.NewGuid(),
@@ -57,7 +57,7 @@ public sealed class SlotControllerTests
                     Start = new DateTime(2026, 4, 10, 9, 0, 0, DateTimeKind.Utc),
                     End = new DateTime(2026, 4, 10, 9, 30, 0, DateTimeKind.Utc)
                 }
-            });
+            ]);
 
         var controller = new SlotController(slotService.Object);
 

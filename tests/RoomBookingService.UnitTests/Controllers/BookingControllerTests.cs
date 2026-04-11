@@ -1,4 +1,4 @@
-﻿using System.Security.Claims;
+using System.Security.Claims;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Moq;
@@ -115,8 +115,8 @@ public sealed class BookingControllerTests
 
         bookingService
             .Setup(x => x.GetMyFutureBookingsAsync(userId))
-            .ReturnsAsync(new List<BookingResponse>
-            {
+            .ReturnsAsync(
+            [
                 new()
                 {
                     Id = Guid.NewGuid(),
@@ -125,7 +125,7 @@ public sealed class BookingControllerTests
                     Status = BookingStatuses.Active,
                     CreatedAt = DateTime.UtcNow
                 }
-            });
+            ]);
 
         var controller = CreateController(bookingService.Object, userId);
 
@@ -230,8 +230,7 @@ public sealed class BookingControllerTests
         bookingService
             .Setup(x => x.GetAllAsync(1, 20))
             .ReturnsAsync((
-                new List<BookingResponse>
-                {
+                [
                     new()
                     {
                         Id = Guid.NewGuid(),
@@ -240,7 +239,7 @@ public sealed class BookingControllerTests
                         Status = BookingStatuses.Active,
                         CreatedAt = DateTime.UtcNow
                     }
-                },
+                ],
                 1));
 
         var controller = CreateController(bookingService.Object, Guid.NewGuid());
@@ -275,16 +274,17 @@ public sealed class BookingControllerTests
 
     private static BookingController CreateController(IBookingService bookingService, Guid userId)
     {
-        var controller = new BookingController(bookingService);
-
-        controller.ControllerContext = new ControllerContext
+        var controller = new BookingController(bookingService)
         {
-            HttpContext = new DefaultHttpContext
+            ControllerContext = new ControllerContext
             {
-                User = new ClaimsPrincipal(
-                    new ClaimsIdentity(
-                        [new Claim("user_id", userId.ToString())],
-                        "TestAuth"))
+                HttpContext = new DefaultHttpContext
+                {
+                    User = new ClaimsPrincipal(
+                        new ClaimsIdentity(
+                            [new Claim("user_id", userId.ToString())],
+                            "TestAuth"))
+                }
             }
         };
 
