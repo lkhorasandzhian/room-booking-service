@@ -1,4 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using RoomBookingService.Api.Contracts.Schedules;
 using RoomBookingService.Api.Domain.Entities;
 using RoomBookingService.Api.Domain.Exceptions;
@@ -9,8 +9,8 @@ namespace RoomBookingService.Api.Services.Schedules;
 
 public sealed class ScheduleService : IScheduleService
 {
-    private const int SlotDurationMinutes = 30;
-    private const int GenerationWindowDays = 7;
+    private const int _slotDurationMinutes = 30;
+    private const int _generationWindowDays = 7;
 
     private readonly AppDbContext _db;
 
@@ -49,7 +49,7 @@ public sealed class ScheduleService : IScheduleService
         }
 
         var duration = endTime - startTime;
-        if (duration.TotalMinutes < SlotDurationMinutes)
+        if (duration.TotalMinutes < _slotDurationMinutes)
         {
             throw new InvalidScheduleException("Time range must be at least 30 minutes.");
         }
@@ -69,7 +69,7 @@ public sealed class ScheduleService : IScheduleService
             startTime,
             endTime,
             DateTime.UtcNow.Date,
-            GenerationWindowDays);
+            _generationWindowDays);
 
         _db.Schedules.Add(schedule);
         _db.Slots.AddRange(slots);
@@ -149,9 +149,9 @@ public sealed class ScheduleService : IScheduleService
             var currentStart = date.Add(startTime);
             var lastEndBoundary = date.Add(endTime);
 
-            while (currentStart.AddMinutes(SlotDurationMinutes) <= lastEndBoundary)
+            while (currentStart.AddMinutes(_slotDurationMinutes) <= lastEndBoundary)
             {
-                var currentEnd = currentStart.AddMinutes(SlotDurationMinutes);
+                var currentEnd = currentStart.AddMinutes(_slotDurationMinutes);
 
                 slots.Add(new Slot
                 {
