@@ -32,7 +32,9 @@ public class RoomService : IRoomService
     public async Task<RoomResponse> CreateRoomAsync(CreateRoomRequest request)
     {
         if (string.IsNullOrWhiteSpace(request.Name))
+        {
             throw new ArgumentException("Name is required");
+        }
 
         var room = new Room
         {
