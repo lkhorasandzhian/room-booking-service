@@ -1,4 +1,4 @@
-﻿using RoomBookingService.IntegrationTests.Common;
+using RoomBookingService.IntegrationTests.Common;
 using RoomBookingService.IntegrationTests.Contracts.Bookings;
 using RoomBookingService.IntegrationTests.Contracts.Rooms;
 using RoomBookingService.IntegrationTests.Contracts.Schedules;

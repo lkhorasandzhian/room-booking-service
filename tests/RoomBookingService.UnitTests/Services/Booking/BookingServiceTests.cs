@@ -1,9 +1,12 @@
-﻿using FluentAssertions;
+using FluentAssertions;
 using RoomBookingService.Api.Contracts.Bookings;
 using RoomBookingService.Api.Domain.Constants;
 using RoomBookingService.Api.Domain.Entities;
 using RoomBookingService.Api.Domain.Exceptions;
+using RoomBookingService.Api.Infrastructure.Persistence;
 using RoomBookingService.Api.Services.Bookings;
+using RoomBookingService.Conference.Abstractions;
+using RoomBookingService.Conference.Services;
 using RoomBookingService.UnitTests.Services.Common;
 
 namespace RoomBookingService.UnitTests.Services.Booking;
@@ -15,7 +18,7 @@ public sealed class BookingServiceTests
     public async Task CreateAsync_ShouldThrow_WhenRequestIsNull()
     {
         using var db = TestDbContextFactory.Create();
-        var service = new BookingService(db);
+        var service = CreateService(db);
 
         var act = () => service.CreateAsync(Guid.NewGuid(), null!);
 
@@ -26,7 +29,7 @@ public sealed class BookingServiceTests
     public async Task CreateAsync_ShouldThrow_WhenSlotIdIsEmpty()
     {
         using var db = TestDbContextFactory.Create();
-        var service = new BookingService(db);
+        var service = CreateService(db);
 
         var request = new CreateBookingRequest { SlotId = Guid.Empty };
 
@@ -39,7 +42,7 @@ public sealed class BookingServiceTests
     public async Task CreateAsync_ShouldThrow_WhenSlotNotFound()
     {
         using var db = TestDbContextFactory.Create();
-        var service = new BookingService(db);
+        var service = CreateService(db);
 
         var request = new CreateBookingRequest { SlotId = Guid.NewGuid() };
 
@@ -54,11 +57,18 @@ public sealed class BookingServiceTests
         using var db = TestDbContextFactory.Create();
 
         var ct = TestContext.Current.CancellationToken;
+        var roomId = Guid.NewGuid();
+
+        db.Rooms.Add(new Room
+        {
+            Id = roomId,
+            Name = "Test room"
+        });
 
         var slot = new Slot
         {
             Id = Guid.NewGuid(),
-            RoomId = Guid.NewGuid(),
+            RoomId = roomId,
             Start = DateTime.UtcNow.AddHours(-2),
             End = DateTime.UtcNow.AddHours(-1)
         };
@@ -66,7 +76,7 @@ public sealed class BookingServiceTests
         db.Slots.Add(slot);
         await db.SaveChangesAsync(ct);
 
-        var service = new BookingService(db);
+        var service = CreateService(db);
         var request = new CreateBookingRequest { SlotId = slot.Id };
 
         var act = () => service.CreateAsync(Guid.NewGuid(), request);
@@ -80,11 +90,18 @@ public sealed class BookingServiceTests
         using var db = TestDbContextFactory.Create();
 
         var ct = TestContext.Current.CancellationToken;
+        var roomId = Guid.NewGuid();
+
+        db.Rooms.Add(new Room
+        {
+            Id = roomId,
+            Name = "Test room"
+        });
 
         var slot = new Slot
         {
             Id = Guid.NewGuid(),
-            RoomId = Guid.NewGuid(),
+            RoomId = roomId,
             Start = DateTime.UtcNow.AddHours(1),
             End = DateTime.UtcNow.AddHours(2)
         };
@@ -101,7 +118,7 @@ public sealed class BookingServiceTests
 
         await db.SaveChangesAsync(ct);
 
-        var service = new BookingService(db);
+        var service = CreateService(db);
         var request = new CreateBookingRequest { SlotId = slot.Id };
 
         var act = () => service.CreateAsync(Guid.NewGuid(), request);
@@ -117,18 +134,27 @@ public sealed class BookingServiceTests
         var ct = TestContext.Current.CancellationToken;
 
         var userId = Guid.NewGuid();
+        var roomId = Guid.NewGuid();
+
+        var room = new Room
+        {
+            Id = roomId,
+            Name = "Test room"
+        };
+
         var slot = new Slot
         {
             Id = Guid.NewGuid(),
-            RoomId = Guid.NewGuid(),
+            RoomId = roomId,
             Start = DateTime.UtcNow.AddHours(1),
             End = DateTime.UtcNow.AddHours(2)
         };
 
+        db.Rooms.Add(room);
         db.Slots.Add(slot);
         await db.SaveChangesAsync(ct);
 
-        var service = new BookingService(db);
+        var service = CreateService(db);
         var request = new CreateBookingRequest { SlotId = slot.Id };
 
         var result = await service.CreateAsync(userId, request);
@@ -137,6 +163,7 @@ public sealed class BookingServiceTests
         result.SlotId.Should().Be(slot.Id);
         result.UserId.Should().Be(userId);
         result.Status.Should().Be(BookingStatuses.Active);
+        result.ConferenceLink.Should().BeNull();
 
         db.Bookings.Should().ContainSingle();
     }
@@ -151,10 +178,25 @@ public sealed class BookingServiceTests
         var userId = Guid.NewGuid();
         var otherUserId = Guid.NewGuid();
 
+        var room1Id = Guid.NewGuid();
+        var room2Id = Guid.NewGuid();
+
+        db.Rooms.AddRange(
+            new Room
+            {
+                Id = room1Id,
+                Name = "Room 1"
+            },
+            new Room
+            {
+                Id = room2Id,
+                Name = "Room 2"
+            });
+
         var futureSlot = new Slot
         {
             Id = Guid.NewGuid(),
-            RoomId = Guid.NewGuid(),
+            RoomId = room1Id,
             Start = DateTime.UtcNow.AddHours(2),
             End = DateTime.UtcNow.AddHours(3)
         };
@@ -162,7 +204,7 @@ public sealed class BookingServiceTests
         var pastSlot = new Slot
         {
             Id = Guid.NewGuid(),
-            RoomId = Guid.NewGuid(),
+            RoomId = room1Id,
             Start = DateTime.UtcNow.AddHours(-3),
             End = DateTime.UtcNow.AddHours(-2)
         };
@@ -170,7 +212,7 @@ public sealed class BookingServiceTests
         var anotherFutureSlot = new Slot
         {
             Id = Guid.NewGuid(),
-            RoomId = Guid.NewGuid(),
+            RoomId = room2Id,
             Start = DateTime.UtcNow.AddHours(4),
             End = DateTime.UtcNow.AddHours(5)
         };
@@ -213,7 +255,7 @@ public sealed class BookingServiceTests
 
         await db.SaveChangesAsync(ct);
 
-        var service = new BookingService(db);
+        var service = CreateService(db);
 
         var result = await service.GetMyFutureBookingsAsync(userId);
 
@@ -225,7 +267,7 @@ public sealed class BookingServiceTests
     public async Task CancelAsync_ShouldThrow_WhenBookingNotFound()
     {
         using var db = TestDbContextFactory.Create();
-        var service = new BookingService(db);
+        var service = CreateService(db);
 
         var act = () => service.CancelAsync(Guid.NewGuid(), Guid.NewGuid());
 
@@ -251,7 +293,7 @@ public sealed class BookingServiceTests
         db.Bookings.Add(booking);
         await db.SaveChangesAsync(ct);
 
-        var service = new BookingService(db);
+        var service = CreateService(db);
 
         var act = () => service.CancelAsync(booking.Id, Guid.NewGuid());
 
@@ -278,7 +320,7 @@ public sealed class BookingServiceTests
         db.Bookings.Add(booking);
         await db.SaveChangesAsync(ct);
 
-        var service = new BookingService(db);
+        var service = CreateService(db);
 
         var first = await service.CancelAsync(booking.Id, userId);
         var second = await service.CancelAsync(booking.Id, userId);
@@ -308,11 +350,16 @@ public sealed class BookingServiceTests
 
         await db.SaveChangesAsync(ct);
 
-        var service = new BookingService(db);
+        var service = CreateService(db);
 
         var (bookings, total) = await service.GetAllAsync(1, 2);
 
         total.Should().Be(3);
         bookings.Should().HaveCount(2);
     }
+
+    private static BookingService CreateService(
+        AppDbContext db,
+        IConferenceLinkService? conferenceLinkService = null)
+            => new(db, conferenceLinkService ?? new FakeConferenceLinkService());
 }

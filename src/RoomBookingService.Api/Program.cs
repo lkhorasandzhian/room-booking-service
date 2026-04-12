@@ -1,7 +1,10 @@
+using System.Text;
+
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
+
 using RoomBookingService.Api.Domain.Constants;
 using RoomBookingService.Api.Domain.Entities;
 using RoomBookingService.Api.Infrastructure.Auth;
@@ -11,7 +14,8 @@ using RoomBookingService.Api.Services.Bookings;
 using RoomBookingService.Api.Services.Rooms;
 using RoomBookingService.Api.Services.Schedules;
 using RoomBookingService.Api.Services.Slots;
-using System.Text;
+using RoomBookingService.Conference.Abstractions;
+using RoomBookingService.Conference.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -54,6 +58,7 @@ builder.Services.AddScoped<IRoomService, RoomService>();
 builder.Services.AddScoped<IScheduleService, ScheduleService>();
 builder.Services.AddScoped<ISlotService, SlotService>();
 builder.Services.AddScoped<IBookingService, BookingService>();
+builder.Services.AddScoped<IConferenceLinkService, FakeConferenceLinkService>();
 
 builder.Services.Configure<JwtOptions>(
     builder.Configuration.GetSection(JwtOptions.SectionName));

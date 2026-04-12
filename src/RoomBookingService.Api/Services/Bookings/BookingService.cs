@@ -5,16 +5,21 @@ using RoomBookingService.Api.Domain.Constants;
 using RoomBookingService.Api.Domain.Entities;
 using RoomBookingService.Api.Domain.Exceptions;
 using RoomBookingService.Api.Infrastructure.Persistence;
+using RoomBookingService.Conference.Abstractions;
+using RoomBookingService.Conference.Errors;
+using RoomBookingService.Conference.Models;
 
 namespace RoomBookingService.Api.Services.Bookings;
 
 public sealed class BookingService : IBookingService
 {
     private readonly AppDbContext _db;
+    private readonly IConferenceLinkService _conferenceLinkService;
 
-    public BookingService(AppDbContext db)
+    public BookingService(AppDbContext db, IConferenceLinkService conferenceLinkService)
     {
         _db = db;
+        _conferenceLinkService = conferenceLinkService;
     }
 
     public async Task<BookingResponse> CreateAsync(Guid userId, CreateBookingRequest request)
@@ -47,6 +52,11 @@ public sealed class BookingService : IBookingService
             throw new SlotAlreadyBookedException(request.SlotId);
         }
 
+        var room = await _db.Rooms
+            .AsNoTracking()
+            .FirstOrDefaultAsync(r => r.Id == slot.RoomId)
+            ?? throw new RoomNotFoundException(slot.RoomId);
+
         var booking = new Booking
         {
             Id = Guid.NewGuid(),
@@ -56,6 +66,27 @@ public sealed class BookingService : IBookingService
             CreatedAt = DateTime.UtcNow,
             ConferenceLink = null
         };
+
+        if (request.CreateConferenceLink)
+        {
+            try
+            {
+                var result = await _conferenceLinkService.CreateLinkAsync(
+                    new ConferenceLinkRequest(
+                        booking.Id,
+                        slot.Id,
+                        userId,
+                        slot.Start,
+                        slot.End,
+                        room.Name));
+
+                booking.ConferenceLink = result.Url;
+            }
+            catch (ConferenceServiceUnavailableException)
+            {
+                booking.ConferenceLink = null;
+            }
+        }
 
         _db.Bookings.Add(booking);
         await _db.SaveChangesAsync();

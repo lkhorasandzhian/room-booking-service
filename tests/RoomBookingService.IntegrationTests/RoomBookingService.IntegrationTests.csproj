@@ -29,6 +29,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\RoomBookingService.Api\RoomBookingService.Api.csproj" />
+    <ProjectReference Include="..\..\src\RoomBookingService.Conference\RoomBookingService.Conference.csproj" />
   </ItemGroup>
 
 </Project>
