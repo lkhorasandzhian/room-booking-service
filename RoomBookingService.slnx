@@ -1,6 +1,6 @@
 <Solution>
   <Project Path="src/RoomBookingService.Api/RoomBookingService.Api.csproj" />
-  <Project Path="src/RoomBookingService.Conference/RoomBookingService.Conference.csproj" Id="effa8876-01f2-451f-8968-1a905423960a" />
+  <Project Path="src/RoomBookingService.Conference/RoomBookingService.Conference.csproj" />
   <Project Path="tests/RoomBookingService.IntegrationTests/RoomBookingService.IntegrationTests.csproj" />
   <Project Path="tests/RoomBookingService.UnitTests/RoomBookingService.UnitTests.csproj" />
 </Solution>
