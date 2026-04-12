@@ -44,7 +44,10 @@
 
 ### Дерево проекта
 
-```text
+<details>
+<summary>Посмотреть / Скрыть</summary>
+
+<pre>
 test-backend-lkhorasandzhian/
 │
 ├── .github/
@@ -235,7 +238,8 @@ test-backend-lkhorasandzhian/
 ├── README.md
 ├── RoomBookingService.slnx
 └── TASK.md
-```
+</pre>
+</details>
 
 ### Описание структуры
 
