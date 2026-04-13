@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using RoomBookingService.Api.Contracts.Common;
 using RoomBookingService.Api.Contracts.Schedules;
@@ -7,6 +7,9 @@ using RoomBookingService.Api.Services.Schedules;
 
 namespace RoomBookingService.Api.Controllers;
 
+/// <summary>
+/// Операции управления расписанием комнаты.
+/// </summary>
 [ApiController]
 [Route("rooms/{roomId:guid}/schedule")]
 [Authorize(Roles = "admin")]
@@ -19,6 +22,9 @@ public sealed class ScheduleController : ControllerBase
         _scheduleService = scheduleService;
     }
 
+    /// <summary>
+    /// Создаёт расписание для указанной комнаты.
+    /// </summary>
     [HttpPost("create")]
     [ProducesResponseType(typeof(CreateScheduleResponse), StatusCodes.Status201Created)]
     [ProducesResponseType(typeof(ErrorResponse), StatusCodes.Status400BadRequest)]

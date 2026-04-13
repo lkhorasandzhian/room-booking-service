@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using RoomBookingService.Api.Contracts.Common;
 using RoomBookingService.Api.Contracts.Slots;
@@ -7,6 +7,9 @@ using RoomBookingService.Api.Services.Slots;
 
 namespace RoomBookingService.Api.Controllers;
 
+/// <summary>
+/// Операции получения доступных временных слотов комнаты.
+/// </summary>
 [ApiController]
 [Route("rooms/{roomId:guid}/slots")]
 [Authorize]
@@ -19,6 +22,9 @@ public sealed class SlotController : ControllerBase
         _slotService = slotService;
     }
 
+    /// <summary>
+    /// Возвращает список доступных слотов комнаты на указанную дату.
+    /// </summary>
     [HttpGet("list")]
     [ProducesResponseType(typeof(SlotsListResponse), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ErrorResponse), StatusCodes.Status400BadRequest)]

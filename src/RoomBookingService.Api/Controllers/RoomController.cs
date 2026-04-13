@@ -5,6 +5,9 @@ using RoomBookingService.Api.Services.Rooms;
 
 namespace RoomBookingService.Api.Controllers;
 
+/// <summary>
+/// Операции управления переговорными комнатами.
+/// </summary>
 [ApiController]
 [Route("rooms")]
 [Authorize]
@@ -17,7 +20,9 @@ public class RoomsController : ControllerBase
         _roomService = roomService;
     }
 
-
+    /// <summary>
+    /// Возвращает список всех доступных переговорных комнат.
+    /// </summary>
     [HttpGet("list")]
     public async Task<ActionResult<RoomsListResponse>> GetRooms()
     {
@@ -29,7 +34,9 @@ public class RoomsController : ControllerBase
         });
     }
 
-
+    /// <summary>
+    /// Создаёт новую переговорную комнату.
+    /// </summary>
     [HttpPost("create")]
     [Authorize(Roles = "admin")]
     public async Task<ActionResult<CreateRoomResponse>> CreateRoom(

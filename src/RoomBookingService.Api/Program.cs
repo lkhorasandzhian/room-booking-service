@@ -1,4 +1,5 @@
 using System.Text;
+using System.Reflection;
 
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
@@ -18,6 +19,8 @@ using RoomBookingService.Conference.Abstractions;
 using RoomBookingService.Conference.Services;
 
 var builder = WebApplication.CreateBuilder(args);
+var xmlFileName = $"{Assembly.GetExecutingAssembly().GetName().Name}.xml";
+var xmlFilePath = Path.Combine(AppContext.BaseDirectory, xmlFileName);
 
 builder.WebHost.UseUrls("http://0.0.0.0:8080");
 
@@ -51,6 +54,8 @@ builder.Services.AddSwaggerGen(options =>
         {
             [new OpenApiSecuritySchemeReference(schemeId, document)] = []
         });
+
+    options.IncludeXmlComments(xmlFilePath, includeControllerXmlComments: true);
 });
 
 // Services DI.

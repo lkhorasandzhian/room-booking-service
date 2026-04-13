@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using RoomBookingService.Api.Contracts.Auth;
 using RoomBookingService.Api.Contracts.Common;
@@ -7,6 +7,9 @@ using RoomBookingService.Api.Services.Auth;
 
 namespace RoomBookingService.Api.Controllers;
 
+/// <summary>
+/// Операции аутентификации и получения тестового JWT-токена.
+/// </summary>
 [ApiController]
 [Route("")]
 public sealed class AuthController : ControllerBase
@@ -18,6 +21,9 @@ public sealed class AuthController : ControllerBase
         _jwtTokenService = jwtTokenService;
     }
 
+    /// <summary>
+    /// Выдаёт тестовый JWT-токен для выбранной роли пользователя.
+    /// </summary>
     [AllowAnonymous]
     [HttpPost("dummyLogin")]
     [ProducesResponseType(typeof(TokenResponse), StatusCodes.Status200OK)]

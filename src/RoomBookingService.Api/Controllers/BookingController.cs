@@ -8,6 +8,9 @@ using RoomBookingService.Api.Services.Bookings;
 
 namespace RoomBookingService.Api.Controllers;
 
+/// <summary>
+/// Операции бронирования слотов и просмотра бронирований.
+/// </summary>
 [ApiController]
 [Route("bookings")]
 [Authorize]
@@ -20,6 +23,9 @@ public sealed class BookingController : ControllerBase
         _bookingService = bookingService;
     }
 
+    /// <summary>
+    /// Создаёт новое бронирование выбранного слота для текущего пользователя.
+    /// </summary>
     [HttpPost("create")]
     [Authorize(Roles = "user")]
     [ProducesResponseType(typeof(CreateBookingResponse), StatusCodes.Status201Created)]
@@ -52,6 +58,9 @@ public sealed class BookingController : ControllerBase
         }
     }
 
+    /// <summary>
+    /// Возвращает список будущих бронирований текущего пользователя.
+    /// </summary>
     [HttpGet("my")]
     [Authorize(Roles = "user")]
     [ProducesResponseType(typeof(MyBookingsResponse), StatusCodes.Status200OK)]
@@ -63,6 +72,9 @@ public sealed class BookingController : ControllerBase
         return Ok(new MyBookingsResponse { Bookings = bookings });
     }
 
+    /// <summary>
+    /// Отменяет бронирование текущего пользователя по идентификатору.
+    /// </summary>
     [HttpPost("{bookingId:guid}/cancel")]
     [Authorize(Roles = "user")]
     [ProducesResponseType(typeof(CancelBookingResponse), StatusCodes.Status200OK)]
@@ -88,6 +100,9 @@ public sealed class BookingController : ControllerBase
         }
     }
 
+    /// <summary>
+    /// Возвращает постраничный список всех бронирований для администратора.
+    /// </summary>
     [HttpGet("list")]
     [Authorize(Roles = "admin")]
     [ProducesResponseType(typeof(CancelBookingResponse), StatusCodes.Status200OK)]
