@@ -413,3 +413,6 @@ FodyWeavers.xsd
 
 # Dotnet CLI
 .dotnet_cli/
+
+# Generated reports
+reports/
