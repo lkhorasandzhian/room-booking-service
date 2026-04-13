@@ -27,7 +27,7 @@ restart: down up
 
 # ----------------------------------------------------------------------------------------------------
 # Настройка команд.
-.PHONY: seed clean
+.PHONY: seed workload-seed clean
 
 # ---------------------------
 # ----- ЗАГРУЗКА ДАННЫХ -----
@@ -36,6 +36,10 @@ restart: down up
 # Заполнение тестовыми данными.
 seed:
 	docker exec -i room-booking-postgres psql -U postgres -d room_booking_db < sql/seed.sql
+
+# Заполнение данными под нагрузочный профиль.
+workload-seed:
+	docker exec -i room-booking-postgres psql -U postgres -d room_booking_db < sql/workload_seed.sql
 
 # Полная очистка БД.
 clean:

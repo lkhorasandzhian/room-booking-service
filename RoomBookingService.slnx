@@ -2,5 +2,6 @@
   <Project Path="src/RoomBookingService.Api/RoomBookingService.Api.csproj" />
   <Project Path="src/RoomBookingService.Conference/RoomBookingService.Conference.csproj" />
   <Project Path="tests/RoomBookingService.IntegrationTests/RoomBookingService.IntegrationTests.csproj" />
+  <Project Path="tests/RoomBookingService.LoadTests/RoomBookingService.LoadTests.csproj" />
   <Project Path="tests/RoomBookingService.UnitTests/RoomBookingService.UnitTests.csproj" />
 </Solution>

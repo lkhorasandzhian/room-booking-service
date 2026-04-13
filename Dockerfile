@@ -3,14 +3,15 @@ WORKDIR /src
 
 COPY RoomBookingService.slnx ./
 COPY src/RoomBookingService.Api/RoomBookingService.Api.csproj src/RoomBookingService.Api/
+COPY src/RoomBookingService.Conference/RoomBookingService.Conference.csproj src/RoomBookingService.Conference/
 COPY tests/RoomBookingService.UnitTests/RoomBookingService.UnitTests.csproj tests/RoomBookingService.UnitTests/
 COPY tests/RoomBookingService.IntegrationTests/RoomBookingService.IntegrationTests.csproj tests/RoomBookingService.IntegrationTests/
 
 RUN dotnet restore src/RoomBookingService.Api/RoomBookingService.Api.csproj
 
 COPY . .
-WORKDIR /src/src/RoomBookingService.Api
-RUN dotnet publish -c Release -o /app/publish
+
+RUN dotnet publish src/RoomBookingService.Api/RoomBookingService.Api.csproj -c Release -o /app/publish
 
 FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS final
 WORKDIR /app
