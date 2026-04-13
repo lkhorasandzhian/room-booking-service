@@ -27,6 +27,7 @@ csharp_style_expression_bodied_properties = when_on_single_line:suggestion
 # Полезные предупреждения.
 csharp_prefer_braces = true:warning
 dotnet_diagnostic.CS4014.severity = warning
+dotnet_diagnostic.CS1591.severity = none
 
 # Отключаем рекомендации по primary constructor.
 dotnet_diagnostic.IDE0290.severity = none
