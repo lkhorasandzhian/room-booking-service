@@ -351,7 +351,7 @@ make clean
 
 ## Тестирование
 
-Запуск всех тестов:
+Запуск основных тестов (unit + integration):
 
 ```bash
 make test
@@ -385,6 +385,12 @@ make integration-test
 - создание брони с `conferenceLink`
 
 ### Load-тестирование
+
+Запуск только load-тестов:
+
+```bash
+make workload-test
+```
 
 Для нагрузочного тестирования использовался `NBomber` со сценарием `available_slots` для самого нагруженного эндпоинта получения доступных слотов.
 
