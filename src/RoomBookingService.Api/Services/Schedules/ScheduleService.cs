@@ -10,7 +10,11 @@ namespace RoomBookingService.Api.Services.Schedules;
 public sealed class ScheduleService : IScheduleService
 {
     private const int _slotDurationMinutes = 30;
-    private const int _generationWindowDays = 7;
+
+    /// <summary>
+    /// Includes today and the next 7 days.
+    /// </summary>
+    private const int _generationWindowDays = 8;
 
     private readonly AppDbContext _db;
 
