@@ -53,7 +53,7 @@ clean:
 # -------- ТЕСТИРОВАНИЕ --------
 # ------------------------------
 
-# Все тесты.
+# Тесты (unit + integration).
 test:
 	dotnet test --verbosity normal
 
@@ -66,6 +66,10 @@ unit-test:
 integration-test:
 	dotnet test tests/RoomBookingService.IntegrationTests/RoomBookingService.IntegrationTests.csproj \
 		--filter "Category=Integration"
+
+# Нагрузочные тесты.
+workload-test:
+	dotnet run -c Release --project tests/RoomBookingService.LoadTests/RoomBookingService.LoadTests.csproj
 
 # ----------------------------------------------------------------------------------------------------
 # Настройка команд.
