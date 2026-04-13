@@ -410,3 +410,6 @@ FodyWeavers.xsd
 *.msix
 *.msm
 *.msp
+
+# Dotnet CLI
+.dotnet_cli/
