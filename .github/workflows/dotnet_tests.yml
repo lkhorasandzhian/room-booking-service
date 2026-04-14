@@ -1,0 +1,190 @@
+name: Run Tests
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    name: Build solution
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Restore
+        run: dotnet restore
+
+      - name: Build
+        run: dotnet build --no-restore --configuration Release
+
+      - name: Pack build output
+        shell: bash
+        run: |
+          set -euo pipefail
+          tar -czf build.tar.gz \
+            src \
+            tests
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: build
+          path: build.tar.gz
+          if-no-files-found: error
+
+  unit:
+    name: Unit tests
+    runs-on: ubuntu-latest
+    needs: build
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Download build artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: build
+
+      - name: Extract build
+        run: tar -xzf build.tar.gz
+
+      - name: Run unit tests
+        run: |
+          dotnet test tests/RoomBookingService.UnitTests/RoomBookingService.UnitTests.csproj \
+            --filter "Category=Unit" \
+            --no-build \
+            --no-restore \
+            --configuration Release
+
+  integration:
+    name: Integration tests
+    runs-on: ubuntu-latest
+    needs: build
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Download build artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: build
+
+      - name: Extract build
+        run: tar -xzf build.tar.gz
+
+      - name: Run integration tests
+        run: |
+          dotnet test tests/RoomBookingService.IntegrationTests/RoomBookingService.IntegrationTests.csproj \
+            --filter "Category=Integration" \
+            --no-build \
+            --no-restore \
+            --configuration Release
+
+  load:
+    name: Load tests
+    runs-on: ubuntu-latest
+    needs: build
+    if: github.event_name == 'push'
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: room_booking_db
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U postgres"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=5
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Download build artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: build
+
+      - name: Extract build
+        run: tar -xzf build.tar.gz
+
+      - name: Install psql and curl
+        run: sudo apt-get update && sudo apt-get install -y postgresql-client curl
+
+      - name: Wait for DB
+        shell: bash
+        run: |
+          set -euo pipefail
+          until pg_isready -h localhost -U postgres; do
+            sleep 1
+          done
+
+      - name: Start API
+        env:
+          ASPNETCORE_URLS: http://localhost:8080
+          ConnectionStrings__DefaultConnection: Host=localhost;Port=5432;Database=room_booking_db;Username=postgres;Password=postgres
+          Jwt__Issuer: RoomBookingService
+          Jwt__Audience: RoomBookingServiceClient
+          Jwt__ExpiresInMinutes: 60
+          Jwt__SecretKey: ${{ secrets.JWT_SECRET_KEY }}
+        run: |
+          dotnet src/RoomBookingService.Api/bin/Release/net10.0/RoomBookingService.Api.dll > app.log 2>&1 &
+
+      - name: Wait for API
+        shell: bash
+        run: |
+          set -euo pipefail
+          for i in {1..60}; do
+            if curl -fsS http://localhost:8080/_info >/dev/null; then
+              echo "API is up"
+              exit 0
+            fi
+            sleep 1
+          done
+
+          echo "API did not start in time"
+          cat app.log
+          exit 1
+
+      - name: Apply workload seed
+        run: |
+          PGPASSWORD=postgres psql \
+            -h localhost \
+            -U postgres \
+            -d room_booking_db \
+            -f sql/workload_seed.sql
+
+      - name: Run load tests
+        run: |
+          dotnet run \
+            --project tests/RoomBookingService.LoadTests/RoomBookingService.LoadTests.csproj \
+            --no-build \
+            --no-restore \
+            --configuration Release
