@@ -360,6 +360,9 @@ make clean
 make test
 ```
 
+> [!IMPORTANT]
+> Для удобства все виды тестов **были внедрены в качестве CI** в [dotnet_tests.yml](https://github.com/internships-backend/test-backend-lkhorasandzhian/actions/workflows/dotnet_tests.yml).
+
 ### Unit-тестирование
 
 Запуск только unit-тестов:
