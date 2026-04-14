@@ -30,6 +30,9 @@
 - конфигурация линтера через `.editorconfig`
 - опциональная генерация `conferenceLink` при бронировании через мок внешнего сервиса
 
+> [!IMPORTANT]
+> С **детальной информацией** (checkboxes) по выполненным пунктам можно ознакомиться в [EPIC в разделе Issues](https://github.com/internships-backend/test-backend-lkhorasandzhian/issues/1).
+
 ## Стек
 
 - C# / ASP.NET Core 10
