@@ -1,4 +1,4 @@
-﻿namespace RoomBookingService.IntegrationTests.Contracts.Schedules;
+namespace RoomBookingService.IntegrationTests.Contracts.Schedules;
 
 public sealed class CreateScheduleRequest
 {

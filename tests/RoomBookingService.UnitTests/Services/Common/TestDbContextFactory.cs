@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
+
 using RoomBookingService.Api.Infrastructure.Persistence;
 
 namespace RoomBookingService.UnitTests.Services.Common;

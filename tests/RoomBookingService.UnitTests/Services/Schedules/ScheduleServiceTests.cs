@@ -1,4 +1,5 @@
-﻿using FluentAssertions;
+using FluentAssertions;
+
 using RoomBookingService.Api.Contracts.Schedules;
 using RoomBookingService.Api.Domain.Entities;
 using RoomBookingService.Api.Domain.Exceptions;

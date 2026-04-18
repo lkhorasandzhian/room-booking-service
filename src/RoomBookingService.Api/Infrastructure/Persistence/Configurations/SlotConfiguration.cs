@@ -1,5 +1,6 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+
 using RoomBookingService.Api.Domain.Entities;
 
 namespace RoomBookingService.Api.Infrastructure.Persistence.Configurations;

@@ -1,9 +1,11 @@
-﻿using Microsoft.Extensions.Options;
-using Microsoft.IdentityModel.Tokens;
-using RoomBookingService.Api.Infrastructure.Auth;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
+
+using Microsoft.Extensions.Options;
+using Microsoft.IdentityModel.Tokens;
+
+using RoomBookingService.Api.Infrastructure.Auth;
 
 namespace RoomBookingService.Api.Services.Auth;
 

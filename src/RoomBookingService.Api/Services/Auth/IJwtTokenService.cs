@@ -1,4 +1,4 @@
-﻿namespace RoomBookingService.Api.Services.Auth;
+namespace RoomBookingService.Api.Services.Auth;
 
 public interface IJwtTokenService
 {

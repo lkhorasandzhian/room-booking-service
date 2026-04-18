@@ -1,4 +1,4 @@
-﻿namespace RoomBookingService.Api.Contracts.Slots;
+namespace RoomBookingService.Api.Contracts.Slots;
 
 public sealed class SlotsListResponse
 {

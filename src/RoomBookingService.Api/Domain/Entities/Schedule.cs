@@ -1,4 +1,4 @@
-﻿namespace RoomBookingService.Api.Domain.Entities;
+namespace RoomBookingService.Api.Domain.Entities;
 
 public class Schedule
 {

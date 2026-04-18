@@ -1,4 +1,4 @@
-﻿using RoomBookingService.Api.Domain.Constants;
+using RoomBookingService.Api.Domain.Constants;
 
 namespace RoomBookingService.Api.Domain.Entities;
 

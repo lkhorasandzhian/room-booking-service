@@ -1,8 +1,10 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
+
 using Moq;
-using RoomBookingService.Api.Controllers;
+
 using RoomBookingService.Api.Contracts.Common;
 using RoomBookingService.Api.Contracts.Schedules;
+using RoomBookingService.Api.Controllers;
 using RoomBookingService.Api.Domain.Exceptions;
 using RoomBookingService.Api.Services.Schedules;
 

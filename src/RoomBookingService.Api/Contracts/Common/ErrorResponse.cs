@@ -1,4 +1,4 @@
-﻿namespace RoomBookingService.Api.Contracts.Common;
+namespace RoomBookingService.Api.Contracts.Common;
 
 public sealed class ErrorResponse
 {

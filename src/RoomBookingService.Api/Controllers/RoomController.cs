@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+
 using RoomBookingService.Api.Contracts.Rooms;
 using RoomBookingService.Api.Services.Rooms;
 

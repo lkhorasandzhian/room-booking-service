@@ -1,4 +1,4 @@
-﻿using RoomBookingService.Api.Contracts.Bookings;
+using RoomBookingService.Api.Contracts.Bookings;
 
 namespace RoomBookingService.Api.Services.Bookings;
 

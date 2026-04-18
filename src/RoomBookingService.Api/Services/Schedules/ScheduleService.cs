@@ -1,9 +1,11 @@
+using System.Globalization;
+
 using Microsoft.EntityFrameworkCore;
+
 using RoomBookingService.Api.Contracts.Schedules;
 using RoomBookingService.Api.Domain.Entities;
 using RoomBookingService.Api.Domain.Exceptions;
 using RoomBookingService.Api.Infrastructure.Persistence;
-using System.Globalization;
 
 namespace RoomBookingService.Api.Services.Schedules;
 

@@ -1,4 +1,4 @@
-﻿namespace RoomBookingService.Api.Contracts.Auth;
+namespace RoomBookingService.Api.Contracts.Auth;
 
 public sealed class DummyLoginRequest
 {

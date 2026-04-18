@@ -1,6 +1,8 @@
 using System.Security.Claims;
+
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+
 using RoomBookingService.Api.Contracts.Bookings;
 using RoomBookingService.Api.Contracts.Common;
 using RoomBookingService.Api.Domain.Exceptions;

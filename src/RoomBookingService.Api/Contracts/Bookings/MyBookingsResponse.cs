@@ -1,4 +1,4 @@
-﻿namespace RoomBookingService.Api.Contracts.Bookings;
+namespace RoomBookingService.Api.Contracts.Bookings;
 
 public sealed class MyBookingsResponse
 {

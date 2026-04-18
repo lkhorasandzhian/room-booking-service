@@ -1,8 +1,10 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
+
 using Moq;
-using RoomBookingService.Api.Controllers;
+
 using RoomBookingService.Api.Contracts.Auth;
 using RoomBookingService.Api.Contracts.Common;
+using RoomBookingService.Api.Controllers;
 using RoomBookingService.Api.Domain.Constants;
 using RoomBookingService.Api.Services.Auth;
 

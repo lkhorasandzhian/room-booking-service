@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
+
 using RoomBookingService.Api.Contracts.Slots;
 using RoomBookingService.Api.Domain.Exceptions;
 using RoomBookingService.Api.Infrastructure.Persistence;

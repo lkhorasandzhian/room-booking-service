@@ -1,4 +1,5 @@
 using FluentAssertions;
+
 using RoomBookingService.Api.Contracts.Bookings;
 using RoomBookingService.Api.Domain.Constants;
 using RoomBookingService.Api.Domain.Entities;

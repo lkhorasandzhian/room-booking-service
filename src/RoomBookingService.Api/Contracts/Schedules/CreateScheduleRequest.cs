@@ -1,4 +1,4 @@
-﻿namespace RoomBookingService.Api.Contracts.Schedules;
+namespace RoomBookingService.Api.Contracts.Schedules;
 
 public sealed class CreateScheduleRequest
 {

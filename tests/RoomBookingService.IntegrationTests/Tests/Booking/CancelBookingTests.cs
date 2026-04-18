@@ -3,8 +3,8 @@ using RoomBookingService.IntegrationTests.Contracts.Bookings;
 using RoomBookingService.IntegrationTests.Contracts.Rooms;
 using RoomBookingService.IntegrationTests.Contracts.Schedules;
 using RoomBookingService.IntegrationTests.Contracts.Slots;
-using RoomBookingService.IntegrationTests.Helpers;
 using RoomBookingService.IntegrationTests.Fixtures;
+using RoomBookingService.IntegrationTests.Helpers;
 
 namespace RoomBookingService.IntegrationTests.Tests.Booking;
 

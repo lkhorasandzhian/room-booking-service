@@ -1,4 +1,4 @@
-﻿using RoomBookingService.Api.Contracts.Rooms;
+using RoomBookingService.Api.Contracts.Rooms;
 using RoomBookingService.Api.Services.Rooms;
 using RoomBookingService.UnitTests.Services.Common;
 

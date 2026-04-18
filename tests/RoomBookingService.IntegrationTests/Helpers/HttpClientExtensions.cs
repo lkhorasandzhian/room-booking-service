@@ -1,4 +1,4 @@
-﻿namespace RoomBookingService.IntegrationTests.Helpers;
+namespace RoomBookingService.IntegrationTests.Helpers;
 
 public static class HttpClientExtensions
 {

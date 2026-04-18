@@ -1,10 +1,13 @@
 using System.Security.Claims;
+
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+
 using Moq;
-using RoomBookingService.Api.Controllers;
+
 using RoomBookingService.Api.Contracts.Bookings;
 using RoomBookingService.Api.Contracts.Common;
+using RoomBookingService.Api.Controllers;
 using RoomBookingService.Api.Domain.Constants;
 using RoomBookingService.Api.Domain.Exceptions;
 using RoomBookingService.Api.Services.Bookings;

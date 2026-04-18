@@ -1,4 +1,4 @@
-﻿using RoomBookingService.IntegrationTests.Common;
+using RoomBookingService.IntegrationTests.Common;
 
 namespace RoomBookingService.IntegrationTests.Fixtures;
 

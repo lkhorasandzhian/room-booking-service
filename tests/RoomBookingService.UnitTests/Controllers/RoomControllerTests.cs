@@ -1,7 +1,9 @@
 using Microsoft.AspNetCore.Mvc;
+
 using Moq;
-using RoomBookingService.Api.Controllers;
+
 using RoomBookingService.Api.Contracts.Rooms;
+using RoomBookingService.Api.Controllers;
 using RoomBookingService.Api.Services.Rooms;
 
 namespace RoomBookingService.UnitTests.Controllers;

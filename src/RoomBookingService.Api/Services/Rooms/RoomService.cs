@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+
 using RoomBookingService.Api.Contracts.Rooms;
 using RoomBookingService.Api.Domain.Entities;
 using RoomBookingService.Api.Infrastructure.Persistence;

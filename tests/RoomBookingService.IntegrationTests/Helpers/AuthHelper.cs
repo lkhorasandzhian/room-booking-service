@@ -1,4 +1,4 @@
-﻿using RoomBookingService.Api.Contracts.Auth;
+using RoomBookingService.Api.Contracts.Auth;
 
 namespace RoomBookingService.IntegrationTests.Helpers;
 

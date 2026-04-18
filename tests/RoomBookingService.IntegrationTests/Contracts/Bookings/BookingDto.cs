@@ -1,4 +1,4 @@
-﻿namespace RoomBookingService.IntegrationTests.Contracts.Bookings;
+namespace RoomBookingService.IntegrationTests.Contracts.Bookings;
 
 public sealed class BookingDto
 {

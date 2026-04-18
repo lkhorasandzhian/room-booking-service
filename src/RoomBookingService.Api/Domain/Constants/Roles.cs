@@ -1,4 +1,4 @@
-﻿namespace RoomBookingService.Api.Domain.Constants;
+namespace RoomBookingService.Api.Domain.Constants;
 
 public static class Roles
 {

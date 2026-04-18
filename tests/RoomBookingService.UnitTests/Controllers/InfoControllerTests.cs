@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
+
 using RoomBookingService.Api.Controllers;
 
 namespace RoomBookingService.UnitTests.Controllers;

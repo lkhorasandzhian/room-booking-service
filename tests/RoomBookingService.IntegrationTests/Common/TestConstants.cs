@@ -1,4 +1,4 @@
-﻿namespace RoomBookingService.IntegrationTests.Common;
+namespace RoomBookingService.IntegrationTests.Common;
 
 public static class TestConstants
 {

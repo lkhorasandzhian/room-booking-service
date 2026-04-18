@@ -1,4 +1,4 @@
-﻿namespace RoomBookingService.IntegrationTests.Contracts.Rooms;
+namespace RoomBookingService.IntegrationTests.Contracts.Rooms;
 
 public sealed class RoomResponse
 {
